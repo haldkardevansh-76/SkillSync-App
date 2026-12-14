@@ -1,0 +1,41 @@
+{
+  "version": "1.1.0",
+  "updatedAt": "2026-12-12",
+  "note": "Topics published after the first build. Recalibrate merges them into the local library.",
+  "additions": [
+    {
+      "targetId": "data-analyst",
+      "topics": [
+        {
+          "id": "data-analyst-extra-1",
+          "name": "AI-assisted Excel · Copilot formulas and summaries",
+          "phase": "core",
+          "hours": 6,
+          "importance": 2,
+          "why": "Recent analyst postings list AI-assisted spreadsheet work as a plus; it is a small add-on to Excel.",
+          "res": {
+            "name": "Microsoft 365 Copilot help",
+            "url": "https://support.microsoft.com/en-us/copilot"
+          }
+        }
+      ]
+    },
+    {
+      "targetId": "sde",
+      "topics": [
+        {
+          "id": "sde-extra-1",
+          "name": "AI pair-programming · reviewing generated code",
+          "phase": "practice",
+          "hours": 5,
+          "importance": 2,
+          "why": "Interviewers increasingly ask how you validate AI-generated code before merging it.",
+          "res": {
+            "name": "GitHub Copilot docs",
+            "url": "https://docs.github.com/en/copilot"
+          }
+        }
+      ]
+    }
+  ]
+}
