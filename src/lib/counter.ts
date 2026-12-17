@@ -3,7 +3,8 @@ const NS = 'skillsync';
 const KEY = 'assessments';
 const LOCAL_KEY = 'ss.count.local.v1';
 const COUNTED_KEY = 'ss.count.counted.v1';
-const TIMEOUT = 4500;
+const REMOTE_CACHE_KEY = 'ss.count.remote.v1';
+const TIMEOUT = 8000;
 
 export interface Count {
   value: number;
@@ -34,6 +35,25 @@ const readLocal = () => {
 
 const writeLocal = (n: number) => store.set(LOCAL_KEY, String(Math.max(0, n)));
 
+/** Last known shared (remote) value — so every device shows the same number
+ *  even when a refresh fails (e.g. slow mobile network), instead of
+ *  falling back to a divergent per-device count. */
+const readCachedRemote = (): number | null => {
+  try {
+    const raw = store.get(REMOTE_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { value?: unknown };
+    return typeof parsed.value === 'number' && Number.isFinite(parsed.value) && parsed.value >= 0
+      ? parsed.value
+      : null;
+  } catch {
+    return null;
+  }
+};
+
+const writeCachedRemote = (n: number) =>
+  store.set(REMOTE_CACHE_KEY, JSON.stringify({ value: n, at: Date.now() }));
+
 async function call(path: string): Promise<number | null> {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), TIMEOUT);
@@ -53,13 +73,17 @@ async function call(path: string): Promise<number | null> {
   }
 }
 
-/** Read the shared counter. Falls back to the local device count if the network is unavailable. */
+/** Read the shared counter. Offline fallback is the last known shared value
+ *  (same number on every device), not a per-device count. */
 export async function readCount(): Promise<Count> {
   const remote = await call('get');
   if (remote !== null) {
+    writeCachedRemote(remote);
     if (remote > 0) writeLocal(remote);
     return { value: remote, remote: true };
   }
+  const cached = readCachedRemote();
+  if (cached !== null) return { value: cached, remote: true };
   return { value: readLocal(), remote: false };
 }
 
@@ -73,6 +97,13 @@ export async function bumpCount(): Promise<Count> {
   }
   store.set(COUNTED_KEY, '1');
   const remote = await call('hit');
-  writeLocal(Math.max(readLocal() + 1, remote ?? 0));
-  return { value: remote ?? readLocal(), remote: remote !== null };
+  if (remote !== null) {
+    writeCachedRemote(remote);
+    writeLocal(Math.max(readLocal() + 1, remote));
+    return { value: remote, remote: true };
+  }
+  writeLocal(readLocal() + 1);
+  const cached = readCachedRemote();
+  if (cached !== null) return { value: cached, remote: true };
+  return { value: readLocal(), remote: false };
 }
