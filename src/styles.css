@@ -592,10 +592,13 @@ button {
   );
 }
 
-.path-num {
+/* Specificity must beat `.path span { display:block }` below — otherwise the
+   number text stays left-aligned instead of centred in the circle. */
+.path li .path-num {
   width: 34px;
   height: 34px;
   min-width: 34px;
+  margin: 0;
   border-radius: 50%;
   border: 1px solid var(--line-2);
   display: grid;
