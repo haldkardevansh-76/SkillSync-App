@@ -28,7 +28,7 @@ import {
   saveProfile,
   saveStep,
 } from './lib/storage';
-import type { Plan, Profile, Target } from './lib/types';
+import type { Kind, Plan, Profile, Target } from './lib/types';
 
 type Step = 'landing' | 'task' | 'basics' | 'target' | 'lookup' | 'checklist' | 'roadmap'
   | 'github' | 'skillteller' | 'resumescanner' | 'careermatcher' | 'jobs' | 'notfound';
@@ -117,6 +117,13 @@ export default function App() {
   const [resOpen, setResOpen] = useState(false);
   const [roadmapTab, setRoadmapTab] = useState<'roadmap' | 'resources' | 'weekly'>('roadmap');
   const [justGenerated, setJustGenerated] = useState(false);
+  const [pickerKind, setPickerKind] = useState<Kind | 'all'>('all');
+  const [pickerNonce, setPickerNonce] = useState(0);
+  const openTargetPicker = (kind: Kind | 'all' = 'all') => {
+    setPickerKind(kind);
+    setPickerNonce((n) => n + 1);
+    setStep('target');
+  };
   const [theme, setTheme] = useState<'light' | 'dark'>(() =>
     document.documentElement.classList.contains('theme-dark') ? 'dark' : 'light',
   );
@@ -306,12 +313,15 @@ export default function App() {
           hasPlan={Boolean(plan)}
           onStart={() => setStep('task')}
           onResume={() => setStep('roadmap')}
-          onCoverTarget={(id) => {
+          onCoverTarget={(id, chipKind) => {
             if (id) {
               patch({ targetId: id, known: {} });
               setStep('lookup');
             } else {
-              setStep('target');
+              // grouped chip: clear any stale selection from an earlier session,
+              // then open the picker pre-filtered to that group
+              patch({ targetId: '', known: {} });
+              openTargetPicker(chipKind ?? 'all');
             }
           }}
         />
@@ -331,16 +341,18 @@ export default function App() {
         <Basics
           profile={profile}
           onChange={patch}
-          onNext={() => setStep('target')}
+          onNext={() => openTargetPicker('all')}
           onBack={() => setStep('task')}
         />
       )}
 
       {step === 'target' && (
         <TargetPicker
+          key={pickerNonce}
           targets={targets}
           index={index}
           profile={profile}
+          initialKind={pickerKind}
           onPick={(id) => patch({ targetId: profile.targetId === id ? '' : id, known: {} })}
           onContinue={() => setStep('lookup')}
           onBack={() => setStep('basics')}
@@ -358,7 +370,7 @@ export default function App() {
           profile={profile}
           onChange={patch}
           onSubmit={generate}
-          onBack={() => setStep('target')}
+          onBack={() => openTargetPicker('all')}
         />
       )}
 

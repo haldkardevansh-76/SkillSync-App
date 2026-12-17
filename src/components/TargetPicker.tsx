@@ -27,6 +27,7 @@ export function TargetPicker({
   onPick,
   onContinue,
   onBack,
+  initialKind = 'all',
 }: {
   targets: Target[];
   index: Map<string, string[]>;
@@ -34,8 +35,9 @@ export function TargetPicker({
   onPick: (id: string) => void;
   onContinue: () => void;
   onBack: () => void;
+  initialKind?: Kind | 'all';
 }) {
-  const [kind, setKind] = useState<Kind | 'all'>('all');
+  const [kind, setKind] = useState<Kind | 'all'>(initialKind);
   const [query, setQuery] = useState('');
 
   const results = useMemo(() => searchTargets(targets, index, query), [targets, index, query]);

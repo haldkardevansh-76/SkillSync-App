@@ -1,5 +1,6 @@
 import { Icon } from './Icon';
 import type { CountState } from './Chrome';
+import type { Kind } from '../lib/types';
 
 const STEPS = [
   { t: 'You, briefly', d: 'Age and what you are studying right now.' },
@@ -23,7 +24,7 @@ export function Landing({
   hasPlan: boolean;
   onStart: () => void;
   onResume: () => void;
-  onCoverTarget: (targetId: string | null) => void;
+  onCoverTarget: (targetId: string | null, kind?: Kind) => void;
 }) {
   return (
     <main className="screen landing">
@@ -106,35 +107,35 @@ export function Landing({
         </p>
         <div className="cover-chips">
           {[
-            { label: 'School · class 11–12' },
+            { label: 'School · class 11–12', kind: 'school' as Kind },
             { label: 'B.Tech semesters', targetId: 'btech-sem' },
             { label: 'GATE CSE', targetId: 'gate-cse' },
             { label: 'Campus placements', targetId: 'placement-tech' },
-            { label: 'SSC CGL / CHSL' },
-            { label: 'IBPS PO & RBI Grade B' },
+            { label: 'SSC CGL / CHSL', kind: 'govt' as Kind },
+            { label: 'IBPS PO & RBI Grade B', kind: 'govt' as Kind },
             { label: 'SBI PO', targetId: 'sbi-po' },
             { label: 'UPSC Prelims', targetId: 'upsc-prelims' },
-            { label: 'NDA · CDS · AFCAT' },
-            { label: 'CAT · CLAT' },
+            { label: 'NDA · CDS · AFCAT', kind: 'govt' as Kind },
+            { label: 'CAT · CLAT', kind: 'college' as Kind },
             { label: 'UGC NET · JRF', targetId: 'ugc-net' },
             { label: 'CTET Teacher', targetId: 'ctet' },
-            { label: 'IELTS · TOEFL · PTE' },
-            { label: 'GRE · GMAT · SAT' },
+            { label: 'IELTS · TOEFL · PTE', kind: 'international' as Kind },
+            { label: 'GRE · GMAT · SAT', kind: 'international' as Kind },
             { label: 'Data Analyst', targetId: 'data-analyst' },
-            { label: 'Data Engineer · SRE' },
-            { label: 'Salesforce · ServiceNow' },
+            { label: 'Data Engineer · SRE', kind: 'job' as Kind },
+            { label: 'Salesforce · ServiceNow', kind: 'job' as Kind },
             { label: 'SDE', targetId: 'sde' },
             { label: 'Full-stack', targetId: 'fullstack' },
             { label: 'AI / ML', targetId: 'ai-ml' },
             { label: 'Cybersecurity', targetId: 'cybersecurity' },
-            { label: 'AWS · Azure · CCNA' },
-            { label: 'PMP · CFA · Security+' },
+            { label: 'AWS · Azure · CCNA', kind: 'job' as Kind },
+            { label: 'PMP · CFA · Security+', kind: 'job' as Kind },
           ].map((c) => (
             <button
               key={c.label}
               type="button"
               className="chip static cover-chip"
-              onClick={() => onCoverTarget(c.targetId ?? null)}
+              onClick={() => onCoverTarget(c.targetId ?? null, c.kind)}
               aria-label={
                 c.targetId
                   ? `Open the ${c.label} syllabus checklist`
