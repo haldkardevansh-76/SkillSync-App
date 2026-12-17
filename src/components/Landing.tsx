@@ -15,6 +15,7 @@ export function Landing({
   hasPlan,
   onStart,
   onResume,
+  onCoverTarget,
 }: {
   count: CountState | null;
   stats: { targets: number; topics: number; resources: number };
@@ -22,6 +23,7 @@ export function Landing({
   hasPlan: boolean;
   onStart: () => void;
   onResume: () => void;
+  onCoverTarget: (targetId: string | null) => void;
 }) {
   return (
     <main className="screen landing">
@@ -99,35 +101,48 @@ export function Landing({
 
       <section className="covers">
         <p className="kicker">Covers</p>
+        <p className="tiny" style={{ marginTop: 4 }}>
+          Tap any topic to jump straight to its syllabus — tick what you've already learnt.
+        </p>
         <div className="cover-chips">
           {[
-            'School · class 11–12',
-            'B.Tech semesters',
-            'GATE CSE',
-            'Campus placements',
-            'SSC CGL / CHSL',
-            'IBPS PO & RBI Grade B',
-            'SBI PO',
-            'UPSC Prelims',
-            'NDA · CDS · AFCAT',
-            'CAT · CLAT',
-            'UGC NET · JRF',
-            'CTET Teacher',
-            'IELTS · TOEFL · PTE',
-            'GRE · GMAT · SAT',
-            'Data Analyst',
-            'Data Engineer · SRE',
-            'Salesforce · ServiceNow',
-            'SDE',
-            'Full-stack',
-            'AI / ML',
-            'Cybersecurity',
-            'AWS · Azure · CCNA',
-            'PMP · CFA · Security+',
-          ].map((x) => (
-            <span key={x} className="chip static">
-              {x}
-            </span>
+            { label: 'School · class 11–12' },
+            { label: 'B.Tech semesters', targetId: 'btech-sem' },
+            { label: 'GATE CSE', targetId: 'gate-cse' },
+            { label: 'Campus placements', targetId: 'placement-tech' },
+            { label: 'SSC CGL / CHSL' },
+            { label: 'IBPS PO & RBI Grade B' },
+            { label: 'SBI PO', targetId: 'sbi-po' },
+            { label: 'UPSC Prelims', targetId: 'upsc-prelims' },
+            { label: 'NDA · CDS · AFCAT' },
+            { label: 'CAT · CLAT' },
+            { label: 'UGC NET · JRF', targetId: 'ugc-net' },
+            { label: 'CTET Teacher', targetId: 'ctet' },
+            { label: 'IELTS · TOEFL · PTE' },
+            { label: 'GRE · GMAT · SAT' },
+            { label: 'Data Analyst', targetId: 'data-analyst' },
+            { label: 'Data Engineer · SRE' },
+            { label: 'Salesforce · ServiceNow' },
+            { label: 'SDE', targetId: 'sde' },
+            { label: 'Full-stack', targetId: 'fullstack' },
+            { label: 'AI / ML', targetId: 'ai-ml' },
+            { label: 'Cybersecurity', targetId: 'cybersecurity' },
+            { label: 'AWS · Azure · CCNA' },
+            { label: 'PMP · CFA · Security+' },
+          ].map((c) => (
+            <button
+              key={c.label}
+              type="button"
+              className="chip static cover-chip"
+              onClick={() => onCoverTarget(c.targetId ?? null)}
+              aria-label={
+                c.targetId
+                  ? `Open the ${c.label} syllabus checklist`
+                  : `Browse ${c.label} targets`
+              }
+            >
+              {c.label}
+            </button>
           ))}
         </div>
       </section>

@@ -677,6 +677,18 @@ button {
   margin-top: 12px;
 }
 
+.cover-chip {
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.16s, background 0.16s, color 0.16s;
+}
+
+.cover-chip:hover {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
 /* ---------------------------------------------------------------- steps */
 
 .step-screen {

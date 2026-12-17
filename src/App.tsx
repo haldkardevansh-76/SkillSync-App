@@ -306,6 +306,14 @@ export default function App() {
           hasPlan={Boolean(plan)}
           onStart={() => setStep('task')}
           onResume={() => setStep('roadmap')}
+          onCoverTarget={(id) => {
+            if (id) {
+              patch({ targetId: id, known: {} });
+              setStep('lookup');
+            } else {
+              setStep('target');
+            }
+          }}
         />
       )}
 
