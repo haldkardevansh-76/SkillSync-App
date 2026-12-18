@@ -1,6 +1,5 @@
 import { Icon } from './Icon';
 import type { CountState } from './Chrome';
-import type { Kind } from '../lib/types';
 import { FeedbackDeck } from './FeedbackDeck';
 
 const STEPS = [
@@ -110,35 +109,62 @@ export function Landing({
         </p>
         <div className="cover-chips">
           {[
-            { label: 'School · class 11–12', kind: 'school' as Kind },
+            { label: 'Class 11 · PCM', targetId: 'class-11-science-pcm' },
+            { label: 'Class 11 · PCB', targetId: 'class-11-science-pcb' },
+            { label: 'Class 12 · PCM', targetId: 'class-12-science' },
+            { label: 'Class 12 · PCB', targetId: 'class-12-science-pcb' },
+            { label: 'Class 11 · Commerce', targetId: 'class-11-commerce' },
+            { label: 'Class 12 · Commerce', targetId: 'class-12-commerce' },
+            { label: 'Class 11 · Humanities', targetId: 'class-11-humanities' },
+            { label: 'Class 12 · Humanities', targetId: 'class-12-humanities' },
             { label: 'B.Tech semesters', targetId: 'btech-sem' },
             { label: 'GATE CSE', targetId: 'gate-cse' },
             { label: 'Campus placements', targetId: 'placement-tech' },
-            { label: 'SSC CGL / CHSL', kind: 'govt' as Kind },
-            { label: 'IBPS PO & RBI Grade B', kind: 'govt' as Kind },
+            { label: 'Aptitude', targetId: 'aptitude' },
+            { label: 'SSC CGL', targetId: 'ssc-cgl' },
+            { label: 'SSC CHSL', targetId: 'ssc-chsl' },
+            { label: 'IBPS PO', targetId: 'ibps-po' },
+            { label: 'RBI Grade B', targetId: 'rbi-grade-b' },
             { label: 'SBI PO', targetId: 'sbi-po' },
+            { label: 'RRB NTPC', targetId: 'rrb-ntpc' },
+            { label: 'RRB ALP', targetId: 'rrb-alp' },
             { label: 'UPSC Prelims', targetId: 'upsc-prelims' },
-            { label: 'NDA · CDS · AFCAT', kind: 'govt' as Kind },
-            { label: 'CAT · CLAT', kind: 'college' as Kind },
             { label: 'UGC NET · JRF', targetId: 'ugc-net' },
             { label: 'CTET Teacher', targetId: 'ctet' },
-            { label: 'IELTS · TOEFL · PTE', kind: 'international' as Kind },
-            { label: 'GRE · GMAT · SAT', kind: 'international' as Kind },
+            { label: 'CDS', targetId: 'cds' },
+            { label: 'NDA', targetId: 'nda' },
+            { label: 'AFCAT', targetId: 'afcat' },
+            { label: 'CAT', targetId: 'cat' },
+            { label: 'CLAT', targetId: 'clat' },
+            { label: 'NEET PG', targetId: 'neet-pg' },
+            { label: 'DRDO Scientist', targetId: 'drdo-scientist' },
+            { label: 'IELTS', targetId: 'ielts-academic' },
+            { label: 'TOEFL', targetId: 'toefl-ibt' },
+            { label: 'GRE', targetId: 'gre-general' },
+            { label: 'GMAT', targetId: 'gmat-focus' },
+            { label: 'SAT', targetId: 'sat' },
+            { label: 'PTE', targetId: 'pte-academic' },
             { label: 'Data Analyst', targetId: 'data-analyst' },
-            { label: 'Data Engineer · SRE', kind: 'job' as Kind },
-            { label: 'Salesforce · ServiceNow', kind: 'job' as Kind },
+            { label: 'Data Engineer', targetId: 'data-engineer' },
+            { label: 'DevOps · SRE', targetId: 'devops-engineer' },
+            { label: 'Salesforce', targetId: 'salesforce-developer' },
+            { label: 'ServiceNow', targetId: 'servicenow-developer' },
             { label: 'SDE', targetId: 'sde' },
             { label: 'Full-stack', targetId: 'fullstack' },
             { label: 'AI / ML', targetId: 'ai-ml' },
             { label: 'Cybersecurity', targetId: 'cybersecurity' },
-            { label: 'AWS · Azure · CCNA', kind: 'job' as Kind },
-            { label: 'PMP · CFA · Security+', kind: 'job' as Kind },
+            { label: 'AWS SAA', targetId: 'aws-saa' },
+            { label: 'Azure AZ-104', targetId: 'azure-az104' },
+            { label: 'CCNA', targetId: 'ccna' },
+            { label: 'Security+', targetId: 'comptia-security-plus' },
+            { label: 'PMP', targetId: 'pmp' },
+            { label: 'CFA', targetId: 'cfa-level-1' },
           ].map((c) => (
             <button
               key={c.label}
               type="button"
               className="chip static cover-chip"
-              onClick={() => onCoverTarget(c.targetId ?? null, c.kind)}
+              onClick={() => onCoverTarget(c.targetId ?? null)}
               aria-label={
                 c.targetId
                   ? `Open the ${c.label} syllabus checklist`
