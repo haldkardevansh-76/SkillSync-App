@@ -1,5 +1,6 @@
 import { Icon } from './Icon';
 import type { CountState } from './Chrome';
+import type { Kind } from '../lib/types';
 import { FeedbackDeck } from './FeedbackDeck';
 
 const STEPS = [
