@@ -4867,21 +4867,21 @@ canvas {
     translate(-50%, -50%)
     translate(calc(var(--x, 0px) * var(--spread, 1)), calc(var(--y, 0px) * var(--spread, 1)))
     rotate(var(--r, 0deg)) scale(var(--s, 1));
-  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+  will-change: transform;
   display: flex;
   flex-direction: column;
   cursor: default;
 }
 
-.fb-card:hover,
-.fb-card:focus-visible {
-  transform:
-    translate(-50%, -50%)
-    translate(calc(var(--x, 0px) * var(--spread, 1)), calc(var(--y, 0px) * var(--spread, 1) - 12px))
-    rotate(0deg) scale(1.07);
-  z-index: 60;
+/* Active styling only — transform is driven inline by the deck component so
+   neighbouring cards part outward instead of the hovered card covering them. */
+.fb-card.is-active {
   border-color: var(--tc);
   box-shadow: 0 32px 64px -18px rgba(15, 23, 42, 0.34);
+}
+
+.fb-card:focus-visible {
   outline: none;
 }
 
@@ -5003,7 +5003,10 @@ canvas {
 
 .fb-mcard:hover,
 .fb-mcard:focus-visible {
-  transform: translateY(-8px) scale(1.04);
+  /* scale only (grows around cursor) — lifting would move the card out from under it */
+  transform: scale(1.04);
+  box-shadow: 0 24px 48px -16px rgba(15, 23, 42, 0.3);
+  outline: none;
 }
 
 /* CTA + form */

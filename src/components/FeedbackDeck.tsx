@@ -97,6 +97,7 @@ export function FeedbackDeck() {
   const [error, setError] = useState('');
   const [thanks, setThanks] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [activeIdx, setActiveIdx] = useState<number>(2);
 
   useEffect(() => {
     let alive = true;
@@ -169,18 +170,38 @@ export function FeedbackDeck() {
               </div>
             </div>
           ) : (
-            <div className="fb-stage">
-              {deckEntries.map((e, i) => (
-                <article
-                  key={e.sample ? `sample-${i}` : `real-${i}`}
-                  className={`fb-card fb-p${i}`}
-                  style={{ ['--tc' as string]: ACCENTS[i % ACCENTS.length] }}
-                  tabIndex={0}
-                  aria-label={`Feedback from ${e.f.name}`}
-                >
-                  <CardBody f={e.f} index={i} sample={e.sample} />
-                </article>
-              ))}
+            <div className="fb-stage" onMouseLeave={() => setActiveIdx(2)}>
+              {deckEntries.map((e, i) => {
+                // Coverflow layout: the active card sits centre-front, the rest fan
+                // around it by relative distance. Hovering/tapping any visible strip
+                // brings that card to centre — every card stays reachable and the
+                // handoff glides (transform transition) instead of flickering.
+                const rel = i - activeIdx;
+                const clamped = Math.max(-2, Math.min(2, rel));
+                const x = clamped * 158;
+                const y = Math.abs(clamped) * 13 - (rel === 0 ? 8 : 0);
+                const r = clamped * 4.5;
+                const s = (1 - Math.abs(clamped) * 0.055) * (rel === 0 ? 1.05 : 1);
+                const isActive = rel === 0;
+                return (
+                  <article
+                    key={e.sample ? `sample-${i}` : `real-${i}`}
+                    className={`fb-card${isActive ? ' is-active' : ''}`}
+                    style={{
+                      ['--tc' as string]: ACCENTS[i % ACCENTS.length],
+                      transform: `translate(-50%,-50%) translate(calc(${x}px * var(--spread,1)), calc(${y}px * var(--spread,1))) rotate(${r}deg) scale(${s})`,
+                      zIndex: 20 - Math.abs(clamped),
+                    }}
+                    tabIndex={0}
+                    aria-label={`Feedback from ${e.f.name}`}
+                    onMouseEnter={() => setActiveIdx(i)}
+                    onFocus={() => setActiveIdx(i)}
+                    onBlur={() => setActiveIdx(2)}
+                  >
+                    <CardBody f={e.f} index={i} sample={e.sample} />
+                  </article>
+                );
+              })}
             </div>
           )}
         </div>
