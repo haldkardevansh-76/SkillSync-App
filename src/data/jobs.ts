@@ -159,7 +159,7 @@ const RAW_JOBS: Omit<JobProfile, 'workWith' | 'workStyle'>[] = [
       'Run A/B tests and read results for product teams',
       'Partner with engineers to productionise models',
     ],
-    skills: ['Statistics & probability', 'Machine learning (sklearn)', 'Python (numpy, pandas)', 'SQL', 'Experiment design & A/B testing', 'Communication'],
+    skills: ['Maths for ML — calculus (differentiation + integrals), linear algebra, probability & statistics', 'Machine learning (sklearn)', 'Python (numpy, pandas)', 'SQL', 'Experiment design & A/B testing', 'Communication'],
     tools: ['Python & Jupyter', 'scikit-learn', 'SQL', 'Git', 'MLflow basics'],
     pay: [
       { level: 'Fresher (0–2 yrs)', range: '₹7–12 LPA' },
@@ -192,7 +192,7 @@ const RAW_JOBS: Omit<JobProfile, 'workWith' | 'workStyle'>[] = [
       'Track drift, latency and inference cost',
       'Ship LLM features with RAG and guardrails',
     ],
-    skills: ['Python engineering', 'ML fundamentals', 'APIs & service design', 'Docker & cloud basics', 'LLM/RAG & evaluation (GenAI)'],
+    skills: ['Python engineering', 'ML fundamentals', 'Maths for ML — calculus, linear algebra, probability', 'APIs & service design', 'Docker & cloud basics', 'LLM/RAG & evaluation (GenAI)'],
     tools: ['FastAPI', 'Docker', 'AWS/GCP ML services', 'MLflow', 'Vector databases'],
     pay: [
       { level: 'Fresher (0–2 yrs)', range: '₹8–14 LPA' },
@@ -899,7 +899,7 @@ const RAW_JOBS: Omit<JobProfile, 'workWith' | 'workStyle'>[] = [
       'Evaluate quality with golden sets and judges',
       'Control latency, tokens and failure modes in prod',
     ],
-    skills: ['Python & API engineering', 'LLM APIs (OpenAI/Anthropic/open models)', 'RAG & embeddings/vector search', 'Evaluation & guardrails', 'Basic ML fine-tuning awareness'],
+    skills: ['Python & API engineering', 'LLM APIs (OpenAI/Anthropic/open models)', 'RAG & embeddings/vector search', 'Evaluation & guardrails', 'Basic ML fine-tuning awareness', 'Probability & vectors intuition'],
     tools: ['OpenAI/Claude APIs', 'LangChain/LlamaIndex basics', 'pgvector/Pinecone', 'FastAPI', 'Streamlit/Gradio for demos'],
     pay: [
       { level: 'Fresher (0–2 yrs)', range: '₹8–14 LPA' },

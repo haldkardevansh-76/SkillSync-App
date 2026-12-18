@@ -1,7 +1,7 @@
 import type { Opportunity, Resource, Target, Topic } from '../lib/types';
 import { chaptersFor } from './chapters';
 
-export const SOURCES_CHECKED = '2026-12-12';
+export const SOURCES_CHECKED = '2026-12-19';
 
 const R = (name: string, url: string, note?: string): Resource => ({ name, url, note });
 
@@ -106,6 +106,132 @@ const class12commerce = mk({
   ],
   opps: [
     opp('CBSE sample papers & marking schemes', 'CBSE Academic', 'https://cbseacademic.nic.in/', 'Free · published before boards', 'Check the exact answer format examiners reward.'),
+  ],
+});
+
+const class11Pcm = mk({
+  id: 'class-11-science-pcm',
+  name: 'Class 11 · Science (PCM)',
+  kind: 'school',
+  group: 'School · classes 11–12',
+  subtitle: 'CBSE / State · Physics, Chemistry, Maths',
+  blurb: 'Class 11 is the bridge year: physics and maths get abstract fast. Building the NCERT base here is what makes Class 12 (and JEE) feel manageable.',
+  eligibility: { minAge: 14, maxAge: 18, education: 'Class 10 pass', note: 'Stream allotment rules vary by school/state.' },
+  rows: [
+    row('Physics · Class 11 full syllabus', 'core', 50, 3, 'Kinematics to waves — the concepts every later chapter assumes.', ncert),
+    row('Chemistry · Class 11 full syllabus', 'core', 45, 3, 'Mole concept and bonding decide most of Class 12 chemistry.', ncert),
+    row('Maths · Class 11 full syllabus', 'core', 50, 3, 'Sets to limits & derivatives — practice volume beats reading.', ncert),
+    row('English · core course', 'core', 20, 2, 'A quick, reliable score if you keep it warm.', ncert),
+    row('Previous-year papers & annual exam practice', 'practice', 20, 3, 'School annual papers follow predictable unit weightage.', R('CBSE sample papers', 'https://cbseacademic.nic.in/')),
+  ],
+  opps: [
+    opp('NCERT textbooks', 'NCERT', 'https://ncert.nic.in/textbook.php', 'Free · always open', 'Boards and entrances are built on these.'),
+  ],
+});
+
+const class11Pcb = mk({
+  id: 'class-11-science-pcb',
+  name: 'Class 11 · Science (PCB)',
+  kind: 'school',
+  group: 'School · classes 11–12',
+  subtitle: 'CBSE / State · Physics, Chemistry, Biology',
+  blurb: 'The NEET foundation year. Biology is diagram-heavy and NCERT-line-based — the students who underline NCERT in Class 11 thank themselves in Class 12.',
+  eligibility: { minAge: 14, maxAge: 18, education: 'Class 10 pass', note: 'Stream allotment rules vary by school/state.' },
+  rows: [
+    row('Physics · Class 11 full syllabus', 'core', 45, 3, 'NEET physics starts from these exact units.', ncert),
+    row('Chemistry · Class 11 full syllabus', 'core', 45, 3, 'Physical chemistry formulas here carry into Class 12.', ncert),
+    row('Biology · Class 11 full syllabus', 'core', 55, 3, 'NCERT is the syllabus — diagrams and line-by-line reading win marks.', ncert),
+    row('English · core course', 'core', 20, 2, 'A quick, reliable score if you keep it warm.', ncert),
+    row('Previous-year papers & annual exam practice', 'practice', 20, 3, 'School annual papers follow predictable unit weightage.', R('CBSE sample papers', 'https://cbseacademic.nic.in/')),
+  ],
+  opps: [
+    opp('NCERT textbooks', 'NCERT', 'https://ncert.nic.in/textbook.php', 'Free · always open', 'NEET questions trace back to NCERT lines.'),
+  ],
+});
+
+const class12Pcb = mk({
+  id: 'class-12-science-pcb',
+  name: 'Class 12 · Science (PCB)',
+  kind: 'school',
+  group: 'School · classes 11–12',
+  subtitle: 'CBSE / State · Physics, Chemistry, Biology',
+  blurb: 'Board score and NEET score need different work: boards want presentation, NEET wants NCERT-speed recall. The plan separates them.',
+  eligibility: { minAge: 16, maxAge: 20, education: 'Class 11 science stream', note: 'NEET eligibility (age/category) is notified by NTA each year.' },
+  rows: [
+    row('Physics · full syllabus', 'core', 50, 3, 'Current electricity and optics carry the most board weight.', ncert),
+    row('Chemistry · physical, organic, inorganic', 'core', 50, 3, 'Organic mechanisms need repeated short sessions.', ncert),
+    row('Biology · full syllabus', 'core', 55, 3, 'Reproduction, genetics and ecology are NCERT-line questions.', ncert),
+    row('English · core course', 'core', 20, 2, 'A quick, reliable score if you keep it warm.', ncert),
+    row('Board paper practice · 5 years + sample', 'practice', 24, 3, 'Marks come from presentation and time control.', R('CBSE sample papers', 'https://cbseacademic.nic.in/')),
+    row('Entrance prep · NEET selected chapters', 'practice', 45, 2, 'Only if you are sitting NEET — skip it otherwise.', R('NTA NEET', 'https://neet.nta.nic.in/')),
+  ],
+  opps: [
+    opp('NCERT textbooks', 'NCERT', 'https://ncert.nic.in/textbook.php', 'Free · always open', 'Boards and NEET are built on these lines.'),
+    opp('NTA NEET notifications', 'NTA', 'https://neet.nta.nic.in/', 'Annual cycle · check dates', 'Eligibility, pattern and application dates.', true),
+  ],
+});
+
+const class11Commerce = mk({
+  id: 'class-11-commerce',
+  name: 'Class 11 · Commerce',
+  kind: 'school',
+  group: 'School · classes 11–12',
+  subtitle: 'Accountancy, Business Studies, Economics',
+  blurb: 'Class 11 commerce is foundation-setting: recording transactions correctly now is what makes Class 12 accounts feel easy instead of overwhelming.',
+  eligibility: { minAge: 14, maxAge: 18, education: 'Class 10 pass', note: 'Stream allotment rules vary by school/state.' },
+  rows: [
+    row('Accountancy · Class 11 recording & financial statements', 'core', 45, 3, 'Journal to trial balance fluency decides Class 12 speed.', ncert),
+    row('Economics · Class 11 statistics & micro basics', 'core', 40, 3, 'Statistics is formula-based and highly scoring.', ncert),
+    row('Business Studies · Class 11 business fundamentals', 'core', 35, 2, 'Concept-clearing here makes Class 12 management chapters revision.', ncert),
+    row('Applied Maths / Maths', 'core', 35, 2, 'Keep it warm; it is easy to forget without weekly sums.', ncert),
+    row('English · core course', 'core', 20, 2, 'Fast marks with reading and writing practice.', ncert),
+    row('Previous-year papers & annual exam practice', 'practice', 18, 3, 'Format practice is where the last 10% comes from.', R('CBSE sample papers', 'https://cbseacademic.nic.in/')),
+  ],
+  opps: [
+    opp('NCERT textbooks', 'NCERT', 'https://ncert.nic.in/textbook.php', 'Free · always open', 'Class 11–12 commerce is built entirely on NCERT.'),
+  ],
+});
+
+const class11Humanities = mk({
+  id: 'class-11-humanities',
+  name: 'Class 11 · Humanities (Arts)',
+  kind: 'school',
+  group: 'School · classes 11–12',
+  subtitle: 'History, Political Science, Geography, Economics',
+  blurb: 'Humanities rewards structured notes, not thick textbooks. Class 11 builds the analytical base — timeline sense in history, constitutional thinking in polity, map sense in geography.',
+  eligibility: { minAge: 14, maxAge: 18, education: 'Class 10 pass', note: 'Stream allotment rules vary by school/state.' },
+  rows: [
+    row('History · Class 11 world history themes', 'core', 35, 3, 'Themes-based answers score more than dates memorised.', ncert),
+    row('Political Science · Class 11 Constitution & theory', 'core', 35, 3, 'Core concepts here carry directly into Class 12 polity.', ncert),
+    row('Geography · Class 11 physical geography & India', 'core', 35, 3, 'Diagrams and map work are where easy marks hide.', ncert),
+    row('Economics · Class 11 statistics & micro basics', 'core', 35, 2, 'Statistics portion is formula-based and highly scoring.', ncert),
+    row('English · core course', 'core', 20, 2, 'Fast marks with reading and writing practice.', ncert),
+    row('Previous-year papers & annual exam practice', 'practice', 18, 3, 'Answer structure (intro–body–conclusion) is the scoring skill.', R('CBSE sample papers', 'https://cbseacademic.nic.in/')),
+  ],
+  opps: [
+    opp('NCERT textbooks', 'NCERT', 'https://ncert.nic.in/textbook.php', 'Free · always open', 'Humanities boards are NCERT-line based.'),
+  ],
+});
+
+const class12Humanities = mk({
+  id: 'class-12-humanities',
+  name: 'Class 12 · Humanities (Arts)',
+  kind: 'school',
+  group: 'School · classes 11–12',
+  subtitle: 'History, Political Science, Geography, Economics',
+  blurb: 'Class 12 humanities is answer-writing season: the same knowledge scores double with structure, evidence and map/diagram work. CUET builds on this base.',
+  eligibility: { minAge: 16, maxAge: 20, education: 'Class 11 humanities stream', note: 'CUET eligibility is notified per university/course.' },
+  rows: [
+    row('History · Class 12 themes in Indian history', 'core', 40, 3, 'Parts I–III demand evidence-based answers, not summaries.', ncert),
+    row('Political Science · contemporary world & Indian politics', 'core', 40, 3, 'Two books, two answer styles — theory vs applied politics.', ncert),
+    row('Geography · Class 12 human geography & India', 'core', 40, 3, 'Map work and data questions carry assured marks.', ncert),
+    row('Economics · micro, macro, Indian economy', 'core', 40, 2, 'Diagrams and definitions carry easy marks.', ncert),
+    row('English · core course', 'core', 20, 2, 'Fast marks with reading and writing practice.', ncert),
+    row('Board papers · 5 years + sample', 'practice', 20, 3, 'Presentation and answer structure decide the top band.', R('CBSE sample papers', 'https://cbseacademic.nic.in/')),
+  ],
+  opps: [
+    opp('NCERT textbooks', 'NCERT', 'https://ncert.nic.in/textbook.php', 'Free · always open', 'Boards and CUET draw from NCERT.'),
+    opp('CUET UG notifications (NTA)', 'NTA', 'https://cuet.nta.nic.in/', 'Annual cycle · check dates', 'University admission test for humanities graduates.', true),
   ],
 });
 
@@ -352,14 +478,7 @@ const dataAnalyst = mk({
   blurb: 'Excel, SQL and one BI tool are enough for a first analyst role. Python and statistics come after, so the plan starts with what you can show fastest.',
   rows: [
     row('Excel · formulas, lookups, pivot tables', 'foundation', 14, 3, 'The tool every analyst job assumes you already know.', R('Excel practice · Microsoft', 'https://support.microsoft.com/en-us/excel')),
-    row('SQL · SELECT to joins and GROUP BY', 'core', 25, 3, 'Every analyst interview includes a live query.', R('SQLBolt', 'https://sqlbolt.com/'), 'Excel · formulas, lookups, pivot tables', [
-      'SELECT & WHERE',
-      'JOINs (INNER, LEFT, RIGHT)',
-      'GROUP BY & HAVING',
-      'Window Functions',
-      'CTEs & Subqueries',
-      'Indexing Basics',
-    ]),
+    row('SQL · SELECT to joins and GROUP BY', 'core', 25, 3, 'Every analyst interview includes a live query.', R('SQLBolt', 'https://sqlbolt.com/'), 'Excel · formulas, lookups, pivot tables'),
     row('Power BI · model, visuals, DAX basics', 'core', 25, 3, 'Reads your Excel sheets directly, so the first dashboard comes fast.', R('Microsoft Learn · Power BI', 'https://learn.microsoft.com/en-us/training/powerplatform/power-bi'), 'Excel · formulas, lookups, pivot tables'),
     row('Statistics · averages, distributions, significance', 'core', 20, 2, 'Stops you from drawing wrong conclusions in interviews.', R('Khan Academy statistics', 'https://www.khanacademy.org/math/statistics-probability')),
     row('Python · syntax, functions, files', 'core', 25, 2, 'Needed once data stops fitting in a spreadsheet.', R('freeCodeCamp Python', 'https://www.freecodecamp.org/learn/scientific-computing-with-python/')),
@@ -381,21 +500,7 @@ const sde = mk({
   subtitle: 'Entry level · product companies',
   blurb: 'Interviews test four things: DSA, fundamentals, your projects, and how you explain them. The plan treats each as its own workstream.',
   rows: [
-    row('DSA · patterns and problem sets', 'core', 70, 3, 'The largest single block in any SDE interview loop.', R('NeetCode roadmap', 'https://neetcode.io/roadmap'), undefined, [
-      'Arrays & Strings',
-      'Two Pointers',
-      'Sliding Window',
-      'Binary Search',
-      'Linked Lists',
-      'Trees (BST, Traversals)',
-      'Graphs (BFS, DFS)',
-      'Heaps / Priority Queues',
-      'Dynamic Programming (1D)',
-      'Dynamic Programming (2D / Grids)',
-      'Backtracking',
-      'Tries',
-      'Union-Find',
-    ]),
+    row('DSA · patterns and problem sets', 'core', 70, 3, 'The largest single block in any SDE interview loop.', R('NeetCode roadmap', 'https://neetcode.io/roadmap')),
     row('DBMS & SQL', 'core', 20, 3, 'Schema design and query questions appear in most loops.', R('SQLBolt', 'https://sqlbolt.com/')),
     row('Operating Systems', 'core', 20, 2, 'Processes, threads, deadlocks — a short, fixed list.', nptel),
     row('Computer Networks', 'core', 18, 2, 'HTTP, DNS, TCP — enough to answer confidently.', nptel),
@@ -420,26 +525,8 @@ const fullstack = mk({
   rows: [
     row('HTML & CSS · layout, responsive, accessibility', 'foundation', 20, 3, 'Everything above it breaks if this is shaky.', R('MDN · Learn web development', 'https://developer.mozilla.org/en-US/docs/Learn')),
     row('JavaScript · language and DOM', 'core', 35, 3, 'The base for React and Node; do not rush it.', R('javascript.info', 'https://javascript.info/')),
-    row('React · components, state, effects', 'core', 30, 3, 'The default frontend skill in job listings.', R('React docs', 'https://react.dev/learn'), 'JavaScript · language and DOM', [
-      'JSX & Components',
-      'Props & State',
-      'useEffect & Data Fetching',
-      'Context API',
-      'useReducer',
-      'Custom Hooks',
-      'React Router',
-      'Forms & Validation',
-      'Performance (memo, useMemo)',
-    ]),
-    row('Node.js & Express · REST APIs', 'core', 25, 3, 'Turns a frontend into a full product.', R('Express guide', 'https://expressjs.com/en/guide/routing.html'), 'JavaScript · language and DOM', [
-      'Node.js Runtime & npm',
-      'Express Routing & Middleware',
-      'REST API Design',
-      'MongoDB / PostgreSQL CRUD',
-      'Authentication (JWT, sessions)',
-      'Error Handling',
-      'Environment Variables & Config',
-    ]),
+    row('React · components, state, effects', 'core', 30, 3, 'The default frontend skill in job listings.', R('React docs', 'https://react.dev/learn'), 'JavaScript · language and DOM'),
+    row('Node.js & Express · REST APIs', 'core', 25, 3, 'Turns a frontend into a full product.', R('Express guide', 'https://expressjs.com/en/guide/routing.html'), 'JavaScript · language and DOM'),
     row('SQL & database design', 'core', 18, 3, 'Every real app stores data somewhere.', R('SQLBolt', 'https://sqlbolt.com/')),
     row('Git, deployment & environment variables', 'core', 8, 3, 'A live URL is worth more than a local folder.', R('Vercel docs', 'https://vercel.com/docs')),
     row('Auth, APIs and error handling', 'core', 14, 2, 'The difference between a demo and an app.', R('roadmap.sh full-stack', 'https://roadmap.sh/full-stack')),
@@ -459,38 +546,10 @@ const aiMl = mk({
   subtitle: 'Entry level · applied ML',
   blurb: 'ML roles ask for maths you can use, not maths you memorised. The plan builds Python and statistics first, then models, then one deployed project.',
   rows: [
-    row('Python for data work', 'foundation', 20, 3, 'Every library below assumes comfortable Python.', R('freeCodeCamp Python', 'https://www.freecodecamp.org/learn/scientific-computing-with-python/'), undefined, [
-      'Variables, data types & operators',
-      'Loops, conditions & functions',
-      'Lists, tuples, dicts & sets',
-      'File handling & modules',
-      'Error handling (try/except)',
-      'Virtual env & installing packages'
-    ]),
-    row('Maths & statistics · linear algebra, probability', 'foundation', 30, 3, 'Interviewers test intuition, not proofs.', R('Khan Academy', 'https://www.khanacademy.org/math'), undefined, [
-      'Mean, median, variance & standard deviation',
-      'Probability basics & distributions',
-      'Linear algebra basics (vectors, matrices)',
-      'Correlation vs causation',
-      'Basic hypothesis thinking'
-    ]),
-    row('NumPy & Pandas', 'core', 18, 3, 'The daily tools of the job.', R('Kaggle Learn Pandas', 'https://www.kaggle.com/learn/pandas'), 'Python for data work', [
-      'NumPy arrays, indexing & slicing',
-      'Vectorized operations & broadcasting',
-      'Pandas DataFrames & Series basics',
-      'Reading/writing CSV & Excel files',
-      'Filtering, sorting & grouping data',
-      'Handling missing values & cleaning',
-      'Merge/join & basic aggregation'
-    ]),
-    row('ML fundamentals · regression to trees', 'core', 35, 3, 'The core of every entry-level ML interview.', R('ML Crash Course', 'https://developers.google.com/machine-learning/crash-course'), undefined, [
-      'Train/validation/test split & overfitting',
-      'Linear & logistic regression',
-      'Classification metrics (accuracy, precision, recall, F1)',
-      'Decision trees & random forests',
-      'Feature scaling & encoding basics',
-      'Cross-validation & model selection'
-    ]),
+    row('Python for data work', 'foundation', 20, 3, 'Every library below assumes comfortable Python.', R('freeCodeCamp Python', 'https://www.freecodecamp.org/learn/scientific-computing-with-python/')),
+    row('Maths & statistics · linear algebra, probability', 'foundation', 30, 3, 'Interviewers test intuition, not proofs.', R('Khan Academy', 'https://www.khanacademy.org/math')),
+    row('NumPy & Pandas', 'core', 18, 3, 'The daily tools of the job.', R('Kaggle Learn Pandas', 'https://www.kaggle.com/learn/pandas'), 'Python for data work'),
+    row('ML fundamentals · regression to trees', 'core', 35, 3, 'The core of every entry-level ML interview.', R('ML Crash Course', 'https://developers.google.com/machine-learning/crash-course')),
     row('scikit-learn · pipelines and evaluation', 'core', 20, 3, 'Shows you can build, not just read about models.', R('scikit-learn guide', 'https://scikit-learn.org/stable/user_guide.html')),
     row('Deep learning basics · neural networks', 'core', 30, 2, 'Needed for most modern ML job descriptions.', R('fast.ai', 'https://course.fast.ai/')),
     row('One deployed ML project', 'portfolio', 30, 3, 'A working endpoint beats a notebook.', R('Kaggle competitions', 'https://www.kaggle.com/competitions')),
@@ -1276,6 +1335,12 @@ dataAnalyst.topics.find((t) => t.name.startsWith('Power BI'))!.bridge =
 export const TARGETS: Target[] = [
   class12science,
   class12commerce,
+  class11Pcm,
+  class11Pcb,
+  class12Pcb,
+  class11Commerce,
+  class11Humanities,
+  class12Humanities,
   btechSem,
   gateCse,
   placement,

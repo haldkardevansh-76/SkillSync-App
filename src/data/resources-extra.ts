@@ -268,6 +268,24 @@ export const YOUTUBE: Record<string, Channel[]> = {
   'Flow Designer & workflows · approvals that actually work': [SNOW],
   'Script includes, REST & integrations': [SNOW],
   'CSA certification prep · domain blueprint & practice': [SNOW],
+
+  /* school: Class 11 & 12 new streams */
+  'Physics · Class 11 full syllabus': [KHA, PW, UNAC],
+  'Chemistry · Class 11 full syllabus': [KHA, CHEM, UNAC],
+  'Maths · Class 11 full syllabus': [KHA, PW],
+  'Biology · Class 11 full syllabus': [KHA, PW, UNAC],
+  'Biology · full syllabus': [KHA, PW],
+  'Entrance prep · NEET selected chapters': [PW, UNAC],
+  'Previous-year papers & annual exam practice': [UNAC],
+  'Accountancy · Class 11 recording & financial statements': [UNAC],
+  'Economics · Class 11 statistics & micro basics': [KHA, UNAC],
+  'Business Studies · Class 11 business fundamentals': [UNAC],
+  'History · Class 11 world history themes': [UNAC, KHA],
+  'Political Science · Class 11 Constitution & theory': [UNAC, KHA],
+  'Geography · Class 11 physical geography & India': [KHA, UNAC],
+  'History · Class 12 themes in Indian history': [STUDYIQ, UNAC],
+  'Political Science · contemporary world & Indian politics': [STUDYIQ, UNAC],
+  'Geography · Class 12 human geography & India': [KHA, UNAC],
 };
 
 /** Fallback channels when a topic has no dedicated list. */
