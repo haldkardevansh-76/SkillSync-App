@@ -1,6 +1,7 @@
 import { Icon } from './Icon';
 import type { CountState } from './Chrome';
 import type { Kind } from '../lib/types';
+import { FeedbackDeck } from './FeedbackDeck';
 
 const STEPS = [
   { t: 'You, briefly', d: 'Age and what you are studying right now.' },
@@ -99,6 +100,8 @@ export function Landing({
           <span>started upskilling</span>
         </div>
       </section>
+
+      <FeedbackDeck />
 
       <section className="covers">
         <p className="kicker">Covers</p>
